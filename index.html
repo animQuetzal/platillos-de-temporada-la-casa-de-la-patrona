@@ -303,9 +303,11 @@
     }
 
     .counter-qty {
-      min-width: 48px;
+      min-width: 64px;
+      padding: 0 4px;
+      white-space: nowrap;
       text-align: center;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 800;
       color: var(--text-dark);
     }
@@ -628,8 +630,27 @@
         });
       }
 
-      function formatQty(qty) {
-        return Number.isInteger(qty) ? String(qty) : qty.toFixed(1);
+      function formatearCantidad(qty, platillo) {
+        if (qty <= 0) return '0';
+
+        if (platillo.unidadSingular === 'kilo') {
+          const enteros = Math.floor(qty);
+          const tieneMedio = Math.round((qty - enteros) * 10) === 5;
+          if (enteros === 0 && tieneMedio) return '500 g';
+          if (enteros > 0 && tieneMedio) return `${enteros} kg 500 g`;
+          return `${enteros} kg`;
+        }
+
+        if (platillo.unidadSingular === 'litro') {
+          const enteros = Math.floor(qty);
+          const tieneMedio = Math.round((qty - enteros) * 10) === 5;
+          if (enteros === 0 && tieneMedio) return '500 ml';
+          if (enteros > 0 && tieneMedio) return `${enteros} L 500 ml`;
+          return `${enteros} L`;
+        }
+
+        const etiqueta = qty === 1 ? platillo.unidadSingular : platillo.unidadPlural;
+        return `${qty} ${etiqueta}`;
       }
 
       function renderMenu() {
@@ -652,7 +673,7 @@
                   <span class="counter-qty" data-role="qty">0</span>
                   <button type="button" class="counter-btn" data-action="inc" aria-label="Sumar ${p.nombre}">+</button>
                 </div>
-                <span class="dish-subtotal">Subtotal: <strong data-role="subtotal">$0</strong></span>
+                <span class="dish-subtotal" data-role="subtotalWrap">Subtotal: <strong data-role="subtotal">$0</strong></span>
               </div>
             </div>
           `;
@@ -676,8 +697,8 @@
           const qty = cantidades.get(p.id) || 0;
           if (qty > 0) {
             const subtotal = Math.round(qty * p.precio * 100) / 100;
-            const unidad = qty === 1 ? p.unidadSingular : p.unidadPlural;
-            lineas.push(`- ${formatQty(qty)} ${unidad} de ${p.nombre}: ${formatMoney(subtotal)}`);
+            const cantidadTexto = formatearCantidad(qty, p);
+            lineas.push(`- ${cantidadTexto} de ${p.nombre}: ${formatMoney(subtotal)}`);
           }
         });
         lineas.push(`Total: ${formatMoney(totalGeneral)}`);
@@ -696,9 +717,15 @@
 
           const card = menuGrid.querySelector(`[data-id="${p.id}"]`);
           if (!card) return;
+          const cantidadTexto = formatearCantidad(qty, p);
           card.classList.toggle('has-qty', qty > 0);
-          card.querySelector('[data-role="qty"]').textContent = formatQty(qty);
-          card.querySelector('[data-role="subtotal"]').textContent = formatMoney(subtotal);
+          card.querySelector('[data-role="qty"]').textContent = cantidadTexto;
+          const subtotalWrap = card.querySelector('[data-role="subtotalWrap"]');
+          if (qty > 0) {
+            subtotalWrap.innerHTML = `Subtotal (${cantidadTexto}): <strong data-role="subtotal">${formatMoney(subtotal)}</strong>`;
+          } else {
+            subtotalWrap.innerHTML = `Subtotal: <strong data-role="subtotal">$0</strong>`;
+          }
           card.querySelector('[data-action="dec"]').disabled = qty <= 0;
         });
 
