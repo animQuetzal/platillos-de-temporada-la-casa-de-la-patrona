@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Casa de la Patrona — Platillos de temporada | Puebla</title>
+
+  <!-- Open Graph / WhatsApp & Redes Sociales -->
+  <meta property="og:title" content="La Casa de la Patrona — Platillos de temporada | Puebla" />
+  <meta property="og:description" content="Platillos de temporada en Puebla: lomo mechado, bacalao, pierna, espagueti, lasaña, chipotle navideño, tortas y ponche. Arma tu pedido y pídelo por WhatsApp." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://animquetzal.github.io/platillos-de-temporada-la-casa-de-la-patrona/" />
+  <meta property="og:image" content="https://animquetzal.github.io/platillos-de-temporada-la-casa-de-la-patrona/Assets/caraatulaWhats.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --text-dark: #3b200c;
+      --text-price: #8f4f10;
+      --gold-border: rgba(201, 146, 40, 0.42);
+      --orange-accent: #d4651a;
+      --card-bg: rgba(255, 250, 240, 0.86);
+      --card-bg-active: rgba(255, 245, 224, 0.96);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text-dark);
+      min-height: 100vh;
+      background-color: #f6ba72;
+      background-image: url('Assets/background%20acuarela.jpeg.png');
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      overflow-x: hidden;
+      padding-bottom: 120px;
+    }
+
+    .poster-wrapper {
+      position: relative;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 18px 36px;
+      min-height: 100vh;
+    }
+
+    /* Adornos navideños distribuidos como en el cartel sin tapar textos ni botones */
+    .decor {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    .decor-campana-izq-up {
+      top: 6px;
+      left: 6px;
+      width: clamp(78px, 14vw, 138px);
+    }
+
+    .decor-campana-der-up {
+      top: 6px;
+      right: 6px;
+      width: clamp(78px, 14vw, 138px);
+    }
+
+    .decor-campana-caramelo {
+      top: clamp(235px, 28vw, 315px);
+      right: clamp(6px, 2vw, 24px);
+      width: clamp(54px, 9vw, 94px);
+    }
+
+    .decor-copo-1 {
+      top: 150px;
+      left: 4%;
+      width: clamp(32px, 5vw, 52px);
+      opacity: 0.85;
+    }
+
+    .decor-copo-2 {
+      top: 130px;
+      right: 13%;
+      width: clamp(28px, 4.5vw, 46px);
+      opacity: 0.85;
+    }
+
+    .decor-copo-3 {
+      top: 390px;
+      left: 1.5%;
+      width: clamp(30px, 4.8vw, 48px);
+      opacity: 0.8;
+    }
+
+    .decor-copo-4 {
+      top: 620px;
+      right: 1.5%;
+      width: clamp(30px, 4.8vw, 48px);
+      opacity: 0.8;
+    }
+
+    .decor-copo-5 {
+      bottom: 85px;
+      left: 20%;
+      width: clamp(26px, 4vw, 42px);
+      opacity: 0.8;
+    }
+
+    .decor-copo-6 {
+      bottom: 85px;
+      right: 20%;
+      width: clamp(26px, 4vw, 42px);
+      opacity: 0.8;
+    }
+
+    .decor-campana-izq-down {
+      bottom: 66px;
+      left: 12px;
+      width: clamp(46px, 8vw, 76px);
+    }
+
+    .decor-baston-izq-down {
+      bottom: 10px;
+      left: 12px;
+      width: clamp(44px, 7.5vw, 72px);
+    }
+
+    .decor-mono-der-down {
+      bottom: 66px;
+      right: 12px;
+      width: clamp(48px, 8vw, 78px);
+    }
+
+    .decor-baston-der-down {
+      bottom: 10px;
+      right: 12px;
+      width: clamp(44px, 7.5vw, 72px);
+    }
+
+    /* Contenido principal sobre los adornos */
+    .main-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero {
+      text-align: center;
+      padding-top: 8px;
+    }
+
+    .logo-img {
+      display: block;
+      margin: 0 auto;
+      width: min(360px, 74vw);
+      height: auto;
+      filter: drop-shadow(0 4px 10px rgba(90, 48, 12, 0.14));
+    }
+
+    .adorno-logo-img {
+      display: block;
+      margin: -4px auto 4px;
+      width: min(520px, 88vw);
+      height: auto;
+    }
+
+    .titulo-img {
+      display: block;
+      margin: 0 auto 18px;
+      width: min(460px, 86vw);
+      height: auto;
+      filter: drop-shadow(0 3px 8px rgba(100, 56, 12, 0.16));
+    }
+
+    /* Grilla de platillos: 2 columnas (1-5 izq, 6-9 der) en desktop; 1 columna en móvil */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(5, auto);
+      grid-auto-flow: column;
+      gap: 14px 22px;
+      max-width: 860px;
+      margin: 0 auto 28px;
+    }
+
+    .dish-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: 0 6px 18px rgba(110, 58, 14, 0.1);
+      backdrop-filter: blur(4px);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .dish-card.has-qty {
+      background: var(--card-bg-active);
+      border-color: var(--orange-accent);
+      box-shadow: 0 8px 22px rgba(212, 101, 26, 0.2);
+    }
+
+    .dish-photo-wrap {
+      flex: 0 0 84px;
+      width: 84px;
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dish-photo {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 6px rgba(80, 40, 10, 0.2));
+    }
+
+    .dish-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .dish-name {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--text-dark);
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+
+    .dish-price {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-price);
+      margin-bottom: 8px;
+    }
+
+    .dish-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid rgba(196, 136, 40, 0.45);
+      border-radius: 999px;
+      padding: 3px 6px;
+    }
+
+    .counter-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(180deg, #f3b552 0%, #d48221 100%);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(120, 60, 10, 0.2);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .counter-btn:hover:not(:disabled) {
+      transform: scale(1.06);
+    }
+
+    .counter-btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .counter-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .counter-qty {
+      min-width: 48px;
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .dish-subtotal {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #6b3b0e;
+    }
+
+    .dish-subtotal strong {
+      color: var(--orange-accent);
+      font-size: 1.04rem;
+    }
+
+    /* Leyenda final */
+    .puebla-legend-wrap {
+      text-align: center;
+      margin: 8px auto 12px;
+      padding: 0 64px;
+    }
+
+    .puebla-legend {
+      display: inline-block;
+      background: linear-gradient(180deg, rgba(253, 232, 174, 0.95) 0%, rgba(235, 189, 86, 0.95) 100%);
+      border: 2px solid #b57b16;
+      border-radius: 12px;
+      padding: 8px 24px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #6e3708;
+      box-shadow: 0 4px 14px rgba(110, 58, 12, 0.18);
+    }
+
+    /* Barra fija inferior con Total en vivo y botón de WhatsApp */
+    .fixed-order-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(255, 248, 235, 0.96);
+      border-top: 2px solid rgba(201, 146, 40, 0.55);
+      box-shadow: 0 -8px 26px rgba(92, 46, 10, 0.18);
+      backdrop-filter: blur(8px);
+      padding: 10px 16px;
+    }
+
+    .fixed-bar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .total-box {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .total-label {
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #7d4815;
+    }
+
+    .total-amount {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--text-dark);
+    }
+
+    /* Botón de WhatsApp usando SOLO Assets/Background.png como fondo/listón */
+    .whatsapp-cta {
+      appearance: none;
+      border: 2px solid #a86b14;
+      border-radius: 999px;
+      background-color: #d99b38;
+      background-image: url('Assets/Background.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #2c1504;
+      font-family: inherit;
+      font-size: 1.12rem;
+      font-weight: 900;
+      padding: 13px 30px;
+      min-width: 245px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(100, 54, 10, 0.28);
+      text-shadow: 0 1px 3px rgba(255, 250, 235, 0.95), 0 0 8px rgba(255, 250, 235, 0.85);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+
+    .whatsapp-cta:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 9px 22px rgba(100, 54, 10, 0.36);
+    }
+
+    .whatsapp-cta:disabled {
+      filter: grayscale(0.55) opacity(0.75);
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    @media (max-width: 767px) {
+      body {
+        background-attachment: scroll;
+        padding-bottom: 138px;
+      }
+
+      .poster-wrapper {
+        padding: 16px 12px 28px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-auto-flow: row;
+        gap: 12px;
+      }
+
+      .decor-campana-caramelo {
+        top: 205px;
+        right: 4px;
+        width: 50px;
+      }
+
+      .decor-copo-1,
+      .decor-copo-2,
+      .decor-copo-3,
+      .decor-copo-4 {
+        opacity: 0.55;
+      }
+
+      .dish-photo-wrap {
+        flex: 0 0 72px;
+        width: 72px;
+        height: 72px;
+      }
+
+      .dish-name {
+        font-size: 1.12rem;
+      }
+
+      .fixed-bar-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .total-box {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+
+      .total-amount {
+        font-size: 1.45rem;
+      }
+
+      .whatsapp-cta {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="poster-wrapper">
+    <!-- Adornos navideños PNG exactos de Assets/ -->
+    <img class="decor decor-campana-izq-up" src="Assets/IMG_campanaIzqUp.png" alt="" aria-hidden="true" />
+    <img class="decor decor-campana-der-up" src="Assets/IMG_campanaDerUp.png" alt="" aria-hidden="true" />
+    <img class="decor decor-campana-caramelo" src="Assets/IMG_campanaCaramelo.png" alt="" aria-hidden="true" />
+
+    <img class="decor decor-copo-1" src="Assets/IMG_copo.png" alt="" aria-hidden="true" />
+    <img class="decor decor-copo-2" src="Assets/IMG_copo.png" alt="" aria-hidden="true" />
+    <img class="decor decor-copo-3" src="Assets/IMG_copo.png" alt="" aria-hidden="true" />
+    <img class="decor decor-copo-4" src="Assets/IMG_copo.png" alt="" aria-hidden="true" />
+    <img class="decor decor-copo-5" src="Assets/IMG_copo.png" alt="" aria-hidden="true" />
+    <img class="decor decor-copo-6" src="Assets/IMG_copo.png" alt="" aria-hidden="true" />
+
+    <img class="decor decor-campana-izq-down" src="Assets/IMG_campanaIzqDown.png" alt="" aria-hidden="true" />
+    <img class="decor decor-baston-izq-down" src="Assets/IMG_bastonIzqdown.png" alt="" aria-hidden="true" />
+    <img class="decor decor-mono-der-down" src="Assets/IMG_mo%C3%B1o.png" alt="" aria-hidden="true" />
+    <img class="decor decor-baston-der-down" src="Assets/IMG_bastonDerdown.png" alt="" aria-hidden="true" />
+
+    <main class="main-content">
+      <header class="hero">
+        <img class="logo-img" src="Assets/IMG_logoPatrona.png" alt="La Casa de la Patrona" />
+        <img class="adorno-logo-img" src="Assets/IMG_adornoLogo.png" alt="" aria-hidden="true" />
+        <img class="titulo-img" src="Assets/IMG_titulo.png" alt="Platillos de temporada" />
+      </header>
+
+      <section class="menu-grid" id="menuGrid" aria-label="Menú de platillos de temporada"></section>
+
+      <div class="puebla-legend-wrap">
+        <p class="puebla-legend">★ Promoción solo en Puebla ★</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Barra fija inferior: Total en vivo y botón de WhatsApp -->
+  <div class="fixed-order-bar" role="region" aria-label="Resumen de pedido">
+    <div class="fixed-bar-inner">
+      <div class="total-box">
+        <span class="total-label">Total del pedido</span>
+        <span class="total-amount" id="totalAmount">$0</span>
+      </div>
+      <button type="button" class="whatsapp-cta" id="whatsappBtn" disabled>
+        Elige al menos un platillo
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PLATILLOS = [
+        {
+          id: 'lomo-mechado',
+          nombre: 'Lomo mechado',
+          precio: 900,
+          unidadSingular: 'kilo',
+          unidadPlural: 'kilos',
+          step: 0.5,
+          imagen: 'Assets/IMG_lomo%20mechado.png'
+        },
+        {
+          id: 'bacalao',
+          nombre: 'Bacalao',
+          precio: 800,
+          unidadSingular: 'kilo',
+          unidadPlural: 'kilos',
+          step: 0.5,
+          imagen: 'Assets/IMG_bacalao.png'
+        },
+        {
+          id: 'pierna',
+          nombre: 'Pierna',
+          precio: 700,
+          unidadSingular: 'kilo',
+          unidadPlural: 'kilos',
+          step: 0.5,
+          imagen: 'Assets/IMG_pierna.png'
+        },
+        {
+          id: 'espagueti',
+          nombre: 'Espagueti',
+          precio: 350,
+          unidadSingular: 'kilo',
+          unidadPlural: 'kilos',
+          step: 0.5,
+          imagen: 'Assets/IMG_espagueti.png'
+        },
+        {
+          id: 'lasana',
+          nombre: 'Lasaña',
+          precio: 450,
+          unidadSingular: 'kilo',
+          unidadPlural: 'kilos',
+          step: 0.5,
+          imagen: 'Assets/IMG_lasa%C3%B1a.png'
+        },
+        {
+          id: 'chipotle-navideno',
+          nombre: 'Chipotle Navideño',
+          precio: 55,
+          unidadSingular: 'pieza',
+          unidadPlural: 'piezas',
+          step: 1,
+          imagen: 'Assets/IMG_chipotleN.png'
+        },
+        {
+          id: 'torta-bacalao',
+          nombre: 'Torta de bacalao',
+          precio: 110,
+          unidadSingular: 'pieza',
+          unidadPlural: 'piezas',
+          step: 1,
+          imagen: 'Assets/IMG_tortaBacalao.png'
+        },
+        {
+          id: 'torta-chipotle',
+          nombre: 'Torta de chipotle',
+          precio: 80,
+          unidadSingular: 'pieza',
+          unidadPlural: 'piezas',
+          step: 1,
+          imagen: 'Assets/IMG_torta%20chipotle.png'
+        },
+        {
+          id: 'ponche',
+          nombre: 'Ponche',
+          precio: 80,
+          unidadSingular: 'litro',
+          unidadPlural: 'litros',
+          step: 0.5,
+          imagen: 'Assets/IMG_ponche.png'
+        }
+      ];
+
+      const cantidades = new Map();
+      PLATILLOS.forEach((p) => cantidades.set(p.id, 0));
+
+      const menuGrid = document.getElementById('menuGrid');
+      const totalAmountEl = document.getElementById('totalAmount');
+      const whatsappBtn = document.getElementById('whatsappBtn');
+
+      function formatMoney(valor) {
+        return '$' + valor.toLocaleString('en-US', {
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function formatQty(qty) {
+        return Number.isInteger(qty) ? String(qty) : qty.toFixed(1);
+      }
+
+      function renderMenu() {
+        menuGrid.innerHTML = '';
+        PLATILLOS.forEach((p) => {
+          const card = document.createElement('article');
+          card.className = 'dish-card';
+          card.dataset.id = p.id;
+
+          card.innerHTML = `
+            <div class="dish-photo-wrap">
+              <img class="dish-photo" src="${p.imagen}" alt="${p.nombre}" loading="lazy" />
+            </div>
+            <div class="dish-body">
+              <h2 class="dish-name">${p.nombre}</h2>
+              <p class="dish-price">${formatMoney(p.precio)} / ${p.unidadSingular}</p>
+              <div class="dish-controls-row">
+                <div class="counter">
+                  <button type="button" class="counter-btn" data-action="dec" aria-label="Restar ${p.nombre}" disabled>-</button>
+                  <span class="counter-qty" data-role="qty">0</span>
+                  <button type="button" class="counter-btn" data-action="inc" aria-label="Sumar ${p.nombre}">+</button>
+                </div>
+                <span class="dish-subtotal">Subtotal: <strong data-role="subtotal">$0</strong></span>
+              </div>
+            </div>
+          `;
+
+          card.querySelector('[data-action="dec"]').addEventListener('click', () => cambiarCantidad(p, -p.step));
+          card.querySelector('[data-action="inc"]').addEventListener('click', () => cambiarCantidad(p, p.step));
+          menuGrid.appendChild(card);
+        });
+      }
+
+      function cambiarCantidad(platillo, delta) {
+        const actual = cantidades.get(platillo.id) || 0;
+        const siguiente = Math.max(0, Math.round((actual + delta) * 10) / 10);
+        cantidades.set(platillo.id, siguiente);
+        actualizarUI();
+      }
+
+      function construirMensajeWhatsApp(totalGeneral) {
+        const lineas = ['Hola La Casa de la Patrona, quiero hacer un pedido:'];
+        PLATILLOS.forEach((p) => {
+          const qty = cantidades.get(p.id) || 0;
+          if (qty > 0) {
+            const subtotal = Math.round(qty * p.precio * 100) / 100;
+            const unidad = qty === 1 ? p.unidadSingular : p.unidadPlural;
+            lineas.push(`- ${formatQty(qty)} ${unidad} de ${p.nombre}: ${formatMoney(subtotal)}`);
+          }
+        });
+        lineas.push(`Total: ${formatMoney(totalGeneral)}`);
+        return lineas.join('\n');
+      }
+
+      function actualizarUI() {
+        let totalGeneral = 0;
+        let haySeleccion = false;
+
+        PLATILLOS.forEach((p) => {
+          const qty = cantidades.get(p.id) || 0;
+          const subtotal = Math.round(qty * p.precio * 100) / 100;
+          totalGeneral += subtotal;
+          if (qty > 0) haySeleccion = true;
+
+          const card = menuGrid.querySelector(`[data-id="${p.id}"]`);
+          if (!card) return;
+          card.classList.toggle('has-qty', qty > 0);
+          card.querySelector('[data-role="qty"]').textContent = formatQty(qty);
+          card.querySelector('[data-role="subtotal"]').textContent = formatMoney(subtotal);
+          card.querySelector('[data-action="dec"]').disabled = qty <= 0;
+        });
+
+        totalGeneral = Math.round(totalGeneral * 100) / 100;
+        totalAmountEl.textContent = formatMoney(totalGeneral);
+
+        if (haySeleccion) {
+          whatsappBtn.disabled = false;
+          whatsappBtn.textContent = 'Pedir por WhatsApp';
+        } else {
+          whatsappBtn.disabled = true;
+          whatsappBtn.textContent = 'Elige al menos un platillo';
+        }
+      }
+
+      whatsappBtn.addEventListener('click', () => {
+        if (whatsappBtn.disabled) return;
+        let totalGeneral = 0;
+        PLATILLOS.forEach((p) => {
+          totalGeneral += (cantidades.get(p.id) || 0) * p.precio;
+        });
+        totalGeneral = Math.round(totalGeneral * 100) / 100;
+
+        const mensaje = construirMensajeWhatsApp(totalGeneral);
+        const url = `https://wa.me/5212218412705?text=${encodeURIComponent(mensaje)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      renderMenu();
+      actualizarUI();
+    })();
+  </script>
+</body>
+</html>
